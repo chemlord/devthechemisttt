@@ -93,15 +93,15 @@ skills:
       - name: ¹H NMR Spectroscopy
         description: ''
         percent: 40
-        icon: fab/atom
+        icon: 
       - name: GC-MS
         description: ''
         percent: 100
-        icon: hero/beaker
+        icon: 
       - name: FT-IR
         description: ''
         percent: 40
-        icon: fab/microscope
+        icon: 
   - name: More Skills
     color: '#eeac02'
     color_border: '#f0bf23'
@@ -109,15 +109,15 @@ skills:
       - name: TLC
         description: ''
         percent: 65
-        icon: hero/command-line
+        icon: 
       - name: HPLC
         description: ''
         percent: 60
-        icon: hero
+        icon: 
       - name: Biohazard Handling
         description: ''
         percent: 75
-        icon: sword
+        icon: 
 
 languages:
   - name: English
