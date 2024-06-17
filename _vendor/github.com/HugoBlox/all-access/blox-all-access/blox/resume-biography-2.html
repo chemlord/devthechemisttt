@@ -1,0 +1,122 @@
+{{/* Hugo Blox: Biography 2, Skills, and Languages Combined */}}
+{{/* Documentation: https://hugoblox.com/blocks/ */}}
+{{/* License: https://github.com/HugoBlox/hugo-blox-builder/blob/main/LICENSE.md */}}
+
+{{/* Initialise */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+{{ $author := $block.content.username | default "admin" }}
+{{ $person_page_path := (printf "/authors/%s" $author) }}
+{{ $person_page := site.GetPage $person_page_path }}
+{{ if not $person_page }}
+{{ errorf "Could not find an author page at `%s`. Please check the value of `author` in your About widget and create an associated author page if one does not already exist. See https://docs.hugoblox.com/page-builder/#about " $person_page_path }}
+{{ end }}
+{{ $person := $person_page.Params }}
+{{ $avatar := ($person_page.Resources.ByType "image").GetMatch "*avatar*" }}
+{{ $skills := $person_page.Params.skills }}
+{{ $langs := $person_page.Params.languages }}
+{{ $show_show_skill_percentage := $block.design.show_skill_percentage | default true }}
+
+<main class="flex-auto" style="color: #ffffff;">
+  <div class="sm:px-8 mt-16 sm:mt-32">
+    <div class="mx-auto w-full max-w-7xl lg:px-8">
+      <div class="relative px-4 sm:px-8 lg:px-12">
+        <div class="mx-auto max-w-2xl lg:max-w-5xl">
+          <div class="grid grid-cols-1 gap-y-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-12">
+            <div class="lg:pl-20">
+              <div class="max-w-xs px-2.5 lg:max-w-none">
+                {{ if $avatar }}
+                {{ $avatar_image := $avatar.Process "Fill 800x800 Center webp" }}
+                <img alt="{{$person_page.Title}}" class="aspect-square rotate-3 rounded-2xl bg-zinc-100 object-cover dark:bg-zinc-800" data-nimg="1" decoding="async" height="800" loading="lazy" src="{{ $avatar_image.RelPermalink }}" style="color: transparent;" width="800">
+                {{ end }}
+              </div>
+            </div>
+            <div class="lg:order-first lg:row-span-2">
+              <h1 class="text-4xl font-bold tracking-tight" style="color: #ffffff; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);">
+                About Me
+              </h1>
+              <div class="mt-6 space-y-7 text-base prose prose-slate dark:prose-invert" style="color: #ffffff;">
+                {{ with ($block.content.text | emojify | $page.RenderString) | default $person_page.Content }}{{.}}{{end}}
+              </div>
+              <div class="space-y-7 text-base prose prose-slate dark:prose-invert" style="color: #ffffff;">
+                {{ with $block.content.text }}
+                <p>{{ . | markdownify | emojify }}</p>
+                {{ end }}
+              </div>
+
+              <!-- Skills Section -->
+              <div class="mt-6">
+                <div class="flex flex-col lg:flex-row items-center max-w-prose mx-auto gap-3">
+                  {{ range $skills }}
+                  {{ $color := .color | default "" }}
+                  {{ $color_border := .color_border | default "" }}
+                  <div class="w-full lg:w-1/2">
+                    <div class="mb-5 text-xl font-bold text-gray-900 dark:text-white">
+                      {{ .name | markdownify | emojify }}
+                      {{ with .description }}<p>{{ . | markdownify | emojify }}</p>{{ end }}
+                    </div>
+                    {{ range .items }}
+                    {{ $pack := or .icon_pack "fas" }}
+                    {{ $pack_prefix := $pack }}
+                    {{ if in (slice "fab" "fas" "far" "fal") $pack }}
+                    {{ $pack_prefix = "fa" }}
+                    {{ end }}
+
+                    <div class="skills-content">
+                      {{ with .icon }}
+                      <span class="skills-icon inline-block">
+                        {{ partial "functions/get_icon" (dict "name" . "attributes" "style=\"height: 1em;\"") }}
+                      </span>
+                      {{ end }}
+
+                      <span class="skills-name text-gray-700 dark:text-gray-300">
+                        {{ .name | markdownify | emojify }}
+                        {{ with .description }}<p class="skills-description">{{ . | markdownify | emojify }}</p>{{ end }}
+                      </span>
+                      {{ if .percent | and $show_show_skill_percentage }}
+                      <div class="skills-wrapper" {{ with $color_border }}{{ (printf "style=\"border-color: %s\"" .) | safeHTMLAttr }}{{ end }}>
+                        <div class="skills-percent" style="width: {{ (printf "%s" (cast.ToString (.percent | default 100))) | safeCSS }}%; {{ with $color }}{{ (printf "background-color: %s" .) | safeCSS }}{{ end }}"></div>
+                      </div>
+                      {{ end }}
+                    </div>
+                    {{ end }}
+                  </div>
+                  {{ end }}
+                </div>
+              </div>
+
+              <!-- Languages Section -->
+              <div class="mt-6">
+                <div class="flex flex-col items-center max-w-prose mx-auto gap-3 justify-center">
+                  <div class="mb-5 text-xl font-bold text-gray-900 dark:text-white">
+                    Languages
+                  </div>
+                  <div class="flex items-center flex-col lg:flex-row gap-x-8">
+                    {{ range $langs }}
+                    <div class="flex flex-col items-center" style="margin-bottom: 0.5rem;"> <!-- Slightly adjusted margin -->
+                      <div class="flex items-center justify-center w-14 h-14"> <!-- Adjusted size -->
+                        <svg class="transform -rotate-90" viewBox="0 0 288 288">
+                          <circle cx="145" cy="145" r="120" stroke="currentColor" stroke-width="30" fill="transparent" class="text-gray-200 dark:text-gray-700" />
+                          <circle cx="145" cy="145" r="120" stroke="currentColor" stroke-width="30" fill="transparent" class="text-primary-600 dark:text-primary-300" style="stroke-dasharray: calc(2 * 22 / 7 * 120); stroke-dashoffset: calc(((2 * 22 / 7 * 120) * {{.percent}}/100) - (2 * 22 / 7 * 120)); filter: drop-shadow(0 0 5px rgba(0, 0, 255, 0.7));" /> <!-- Added glow effect -->
+                        </svg>
+                        <span class="absolute text-xs">{{.percent}}%</span> <!-- Adjusted text size -->
+                      </div>
+                      <span class="text-xs">{{.name}}</span> <!-- Adjusted text size -->
+                    </div>
+                    {{ end }}
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <div class="lg:pl-20">
+              <div class="text-2xl sm:text-4xl pt-1 flex justify-center" style="color: #ffffff;">
+                {{ partial "social_links" $person_page }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

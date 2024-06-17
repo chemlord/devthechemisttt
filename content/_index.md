@@ -9,60 +9,92 @@ design:
   spacing: "6rem"
 
 sections:
-  - block: resume-biography-3
+  - block: resume-biography
     content:
       # Choose a user profile to display (a folder name within `content/authors/`)
       username: admin
       text: ""
-      # Show a call-to-action button under your biography? (optional)
-      button:
-        text: Download CV
-        url: uploads/resume.pdf
     design:
-      css_class: dark
+      css_class: ""
       background:
-        color: black
+        color: ""
         image:
           # Add your image background to `assets/media/`.
-          filename: stacked-peaks.svg
+          filename:
           filters:
             brightness: 1.0
           size: cover
           position: center
           parallax: false
-  - block: markdown
+  - block: resume-biography-2
     content:
-      title: '📚 My Research'
-      subtitle: ''
-      text: |-
-        Use this area to speak to your mission. I'm a research scientist in the Moonshot team at DeepMind. I blog about machine learning, deep learning, and moonshots.
-
-        I apply a range of qualitative and quantitative methods to comprehensively investigate the role of science and technology in the economy.
-        
-        Please reach out to collaborate 😃
-    design:
-      columns: '1'
-  - block: collection
-    id: papers
-    content:
-      title: Featured Publications
-      filters:
-        folders:
-          - publication
-        featured_only: true
-    design:
-      view: article-grid
-      columns: 2
-  - block: collection
-    content:
-      title: Recent Publications
+      # Choose a user profile to display (a folder name within `content/authors/`)
+      username: admin
       text: ""
-      filters:
-        folders:
-          - publication
-        exclude_featured: false
     design:
-      view: citation
+      css_class: "dark"
+      background:
+        color: ""
+        image:
+          # Add your image background to `assets/media/`.
+          filename:
+          filters:
+            brightness: 1.0
+          size: cover
+          position: center
+          parallax: false
+  - block: resume-projects
+    content:
+      title:
+      text:
+      # Upload project images to your `assets/media/` folder and reference the filename in the `image` option
+      items:
+        - title: Reaction Database
+          description: A comprehensive resource for studying organic chemistry mechanisms and practice problems.
+          image: icon.png
+          url: https://chemlord.github.io/chemdatabase/
+        - title: Trent Hemoglobal
+          description: Charity organization specialized in raising funds and awareness for blood diseases worldwide
+          image: hemotrent.png
+          url: https://hemoglobal.org/
+        - title: CHUGS
+          description: Charity organization specialized in raising funds and awareness for blood diseases worldwide
+          image: trentlogo.png
+          url: https://www.instagram.com/trentuchugs/
+  - block: resume-experience
+    content:
+      username: admin
+      title: My Credentials
+    design:
+      # Hugo date format
+      date_format: 'January 2006'
+      # Education or Experience section first?
+      is_education_first: true
+  - block: collection
+    content:
+      title: Recent News
+      subtitle: ''
+      text: ''
+      # Page type to display. E.g. post, talk, publication...
+      page_type: news
+      # Choose how many pages you would like to display (0 = all pages)
+      count: 2
+      # Filter on criteria
+      filters:
+        author: ""
+        category: ""
+        tag: ""
+        exclude_featured: false
+        exclude_future: false
+        exclude_past: false
+        publication_type: ""
+      # Choose how many pages you would like to offset by
+      offset: 0
+      # Page order: descending (desc) or ascending (asc) date.
+      order: desc
+    design:
+      # Choose a layout view
+      view: article-grid
   - block: collection
     id: talks
     content:

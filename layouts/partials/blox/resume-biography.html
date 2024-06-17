@@ -1,0 +1,155 @@
+{{/* Hugo Blox: Biography */}}
+{{/* Documentation: https://hugoblox.com/blocks/ */}}
+{{/* License: https://github.com/HugoBlox/hugo-blox-builder/blob/main/LICENSE.md */}}
+
+{{/* Initialise */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+
+{{ $author := $block.content.username | default "admin" }}
+
+{{ $person_page_path := (printf "/authors/%s" $author) }}
+{{ $person_page := site.GetPage $person_page_path }}
+{{ if not $person_page }}
+  {{ errorf "Could not find an author page at `%s`. Please check the value of `author` in your About widget and create an associated author page if one does not already exist. See https://docs.hugoblox.com/page-builder/#about " $person_page_path }}
+{{end}}
+{{ $person := $person_page.Params }}
+
+<style>
+  body {
+    position: relative;
+    z-index: 1;
+  }
+
+  #fullPageOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 0;
+  }
+
+  #heroVideo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    min-height: 100%;
+    z-index: -1;
+  }
+
+  nav {
+    position: relative;
+    z-index: 2;
+  }
+
+  #profile {
+    z-index: 3;
+    padding-top: 0px; /* Adjusted padding */
+  }
+
+  #section-resume-biography-3 {
+    margin-top: -200px; /* Move up the section */
+  }
+
+  .anchor {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .divider {
+    width: 80%;
+    margin: 0 auto;
+    border-bottom: 2px solid #ccc;
+    margin-top: 0px; /* Adjust margin to bring it up */
+    margin-bottom: 10px;
+  }
+
+  .social-links a {
+    display: inline-block;
+    margin-right: 10px;
+    color: #ffffff;
+    text-decoration: none;
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+
+  .social-links a:hover {
+    transform: scale(1.2);
+    color: #00acee; /* Example color on hover */
+  }
+</style>
+
+<div id="fullPageOverlay"></div>
+<video autoplay muted loop id="heroVideo">
+  <source src="https://chemlord.github.io/devthechemistt/test-place/water.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+<section id="section-resume-biography" class="relative hbb-section blox-resume-biography" style="height: 100vh;">
+  <div id="profile" class="resume-biography flex flex-col justify-start items-start text-left max-w-2xl mx-auto py-10 relative text-white">
+    <div class="text-6xl font-bold mb-2">
+      {{- if $person.name_pronunciation -}}
+        <ruby>
+          <rb>{{ $person_page.Title }}</rb>
+          <rt>{{ $person.name_pronunciation }}</rt>
+        </ruby>
+      {{- else -}}
+        {{- $person_page.Title -}}
+      {{- end -}}
+    </div>
+
+    {{ with $person.role }}<h3 class="text-4xl font-semibold mb-1">{{ . | markdownify | emojify }}</h3>{{ end }}
+
+    <p class="text-xl mb-6">Current student at the Trent University for Biochemistry and Molecular Biology.</p>
+
+    {{ if $block.content.primary_action.url }}
+      {{ $link := $block.content.primary_action.url }}
+      {{ $scheme := (urls.Parse $link).Scheme }}
+      {{ $target := "" }}
+      {{ if not $scheme }}
+        {{ $link = $link | relLangURL }}
+      {{ else if in (slice "http" "https") $scheme }}
+        {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
+      {{ end }}
+      <a href="{{ $link | safeURL }}" {{ $target | safeHTMLAttr }} class="mb-6 inline-block rounded-md bg-white px-3.5 py-2.5 text-sm font-semibold text-gray-900 shadow-sm hover:bg-gray-100 hover:shadow-lg transition-transform duration-300 transform hover:scale-105">
+        {{ $block.content.primary_action.text | markdownify | emojify }}
+        {{ with $block.content.primary_action.icon }}
+          {{ partial "functions/get_icon" (dict "name" . "attributes" "style=\"height: 1em\" class='inline-block pl-2'") }}
+        {{ end }}
+      </a>
+    {{end}}
+
+    <ul class="network-icon dark:text-zinc-100 flex space-x-4 mt-8 social-links">
+      {{ range $person.profiles }}
+      {{ $pack := or .icon_pack "fas" }}
+      {{ $pack_prefix := $pack }}
+      {{ if in (slice "fab" "fas" "far" "fal") $pack }}
+        {{ $pack_prefix = "fa" }}
+      {{ end }}
+      {{ $link := .url | default .link }}
+      {{ $scheme := (urls.Parse $link).Scheme }}
+      {{ $target := "" }}
+      {{ if not $scheme }}
+        {{ $link = (.url | default .link) | relLangURL }}
+        {{ if eq (path.Ext $link) ".pdf" }}{{ $target = "target=\"_blank\" rel=\"noopener\"" }}{{ end }}
+      {{ else if in (slice "http" "https") $scheme }}
+        {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
+      {{ end }}
+      <li class="inline-block">
+        <a href="{{ $link | safeURL }}" {{ $target | safeHTMLAttr }} aria-label="{{ .icon }}"
+           {{ with .label }} data-toggle="tooltip" data-placement="top" title="{{.}}"{{ end }}>
+          {{ partial "functions/get_icon" (dict "name" .icon "attributes" "style=\"height: 2rem; width: 2rem;\" class=\"text-4xl\"")  }}
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+
+  </div>
+  <div class="anchor" id="home-anchor"></div>
+</section>
+
+

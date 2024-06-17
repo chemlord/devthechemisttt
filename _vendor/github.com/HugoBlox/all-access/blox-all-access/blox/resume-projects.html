@@ -1,0 +1,83 @@
+{{/* Hugo Blox: Projects */}}
+{{/* Documentation: https://hugoblox.com/blocks/ */}}
+{{/* License: https://github.com/HugoBlox/hugo-blox-builder/blob/main/LICENSE.md */}}
+
+{{/* Initialise */}}
+{{ $page := .wcPage }}
+{{ $block := .wcBlock }}
+
+{{ if $block.content.title }}
+<div class="flex flex-col items-start max-w-prose mx-auto gap-3 justify-center" style="position: relative; left: -50px;"> <!-- Adjust the 'left' value as needed -->
+  <div class="mb-6 text-5xl font-bold text-gray-900 dark:text-white" style="text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);">
+    {{ $block.content.title | emojify | $page.RenderString }}
+  </div>
+  {{ with $block.content.text }}<div>{{ . | emojify | $page.RenderString }}</div>{{ end }}
+</div>
+{{ end }}
+
+<div class="flex-auto">
+  <div class="sm:px-8 mt-8 sm:mt-16">
+    <div class="mx-auto w-full max-w-7xl lg:px-8">
+      <div class="relative px-4 sm:px-8 lg:px-12">
+        <div class="mx-auto max-w-2xl lg:max-w-5xl">
+          <div class="mt-8 sm:mt-12">
+            <ul class="grid grid-cols-1 gap-x-12 gap-y-16 sm:grid-cols-2 lg:grid-cols-3" role="list">
+              {{ range $idx, $key := $block.content.items }}
+              <li class="group relative flex flex-col items-start">
+                <a href="{{.url}}" target="_blank" rel="noopener" class="group w-full block p-6 bg-gray-800/60 rounded-lg border border-gray-300 transition-transform transform hover:scale-105 project-card">
+                  <div class="w-full flex justify-center">
+                    <div class="w-full h-[250px]"> <!-- Adjusted height to 250px -->
+                      {{- $img := resources.GetMatch (path.Join "media" .image) -}}
+                      {{ with $img }}
+                      <img alt="" class="w-full h-full object-cover rounded-md" data-nimg="1" decoding="async" height="250" width="250" loading="lazy" src="{{$img.RelPermalink}}" style="color: transparent;">
+                      {{ end }}
+                    </div>
+                  </div>
+                  <h2 class="mt-4 text-2xl font-semibold text-white" style="text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);">
+                    {{.title}}
+                  </h2>
+                  <p class="mt-2 text-lg text-white">
+                    {{.description | markdownify }}
+                  </p>
+                </a>
+              </li>
+              {{end}}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Styles specifically for the Projects section */
+  .group a:hover {
+    text-decoration: none;
+  }
+
+  .group:hover .shadow-md {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .group a {
+    transition: background-color 0.3s ease;
+  }
+
+  /* Hover effect for project cards */
+  .project-card:hover {
+    background-color: rgba(0, 123, 255, 0.2); /* Adjust the RGBA values to change the color and transparency */
+  }
+
+  @media (max-width: 767px) {
+    .projects-title {
+      left: 0; /* Adjust as needed for smaller viewports */
+    }
+  }
+
+  @media (min-width: 768px) {
+    .projects-title {
+      left: -50px; /* Adjust as needed for larger viewports */
+    }
+  }
+</style>
