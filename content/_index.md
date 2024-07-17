@@ -22,7 +22,6 @@ sections:
           flip: true
         color: black
       columns: '1'
-      css_class: d-flex align-items-center fullscreen
         color: ""
         image:
           # Add your image background to `assets/media/`.
