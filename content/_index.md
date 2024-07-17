@@ -17,13 +17,8 @@ sections:
     design:
       css_class: ""
       background:
-        video:
-          path: intro.mp4
-          flip: true
-        color: black
-      columns: '1'
         color: ""
-        image:
+        image: "dmpmechdark.gif"
           # Add your image background to `assets/media/`.
           filename:
           filters:
